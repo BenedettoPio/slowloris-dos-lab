@@ -66,6 +66,8 @@ sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
 | `BAN_THRESHOLD` | 30 / 10 s | Banna l'IP che apre 30 connessioni in 10 s |
 | `BAN_DURATION` | 60 s | L'IP bannato viene droppato per 60 s |
 
+> Codice sorgente del proxy: [`src/slowloris_proxy.py`](src/slowloris_proxy.py)
+
 ### Livello 2 — Applicazione (`mod_qos`)
 ```apache
 QS_SrvMaxConn        400
@@ -95,6 +97,8 @@ applicate le contromisure, viene assorbito senza impatto sugli utenti.
 - `report/` — relazione completa di laboratorio (PDF)
 - `slides/` — presentazione del progetto (PDF)
 - `docs/` — passaggi dettagliati dell'attacco e traccia della presentazione
+- `src/` — **`slowloris_proxy.py`**, il proxy applicativo anti-Slowloris sviluppato per il Livello 1 della difesa
+- `config/` — configurazioni della difesa: `firewall.sh` (nftables/iptables, Liv.1), `qos.conf` (mod_qos, Liv.2), `reqtimeout.conf` (mod_reqtimeout, Liv.3)
 
 ## 8. Nota etica
 
